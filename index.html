@@ -1,75 +1,72 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALZZ HUB - Get Key</title>
+<title>ALZZ HUB - GET KEY</title>
 <style>
 * { box-sizing: border-box; }
 body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #090909;
+  background: #080808;
   color: white;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
 }
-.container {
+.card {
   width: 90%;
-  max-width: 390px;
-  padding: 30px 24px;
-  background: #151515;
-  border: 1px solid #b50000;
+  max-width: 380px;
+  background: #171717;
+  border: 1px solid #e00000;
   border-radius: 18px;
+  padding: 28px;
   text-align: center;
-  box-shadow: 0 0 25px #65000055;
+  box-shadow: 0 0 25px #70000055;
 }
-h1 { color: #ff2424; letter-spacing: 3px; }
-p { color: #aaa; font-size: 14px; }
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 15px 0;
-  background: #080808;
-  border: 1px solid #444;
-  border-radius: 8px;
-  color: white;
-}
+h1 { color: #ff2222; letter-spacing: 3px; }
+p { color: #aaa; }
 button {
   width: 100%;
   padding: 14px;
-  background: #d60000;
-  border: none;
+  border: 0;
   border-radius: 8px;
+  background: #d60000;
   color: white;
   font-weight: bold;
   cursor: pointer;
+  margin-top: 12px;
 }
-button:hover { background: #ff2424; }
-#message { margin-top: 15px; }
+button:active { background: #ff3333; }
+#result {
+  color: #ff4444;
+  overflow-wrap: anywhere;
+  margin-top: 18px;
+}
 footer { color: #666; font-size: 11px; margin-top: 25px; }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="card">
   <h1>ALZZ HUB</h1>
-  <p>WELCOME TO ALZZ HUB KEY SYSTEM</p>
-  <hr style="border-color:#333">
+  <p>WELCOME TO ALZZ HUB</p>
+  <hr>
   <h2>GET YOUR KEY</h2>
-  <p>Enter your key below</p>
-  <input id="key" placeholder="Enter your key...">
-  <button onclick="verifyKey()">VERIFY KEY</button>
-  <div id="message"></div>
+  <p>Click below to generate a demo key</p>
+  <button onclick="getKey()">GET KEY</button>
+  <div id="result"></div>
   <footer>ALZZ HUB © 2026</footer>
 </div>
 
 <script>
-function verifyKey() {
-  const key = document.getElementById("key").value.trim();
-  document.getElementById("message").textContent =
-    key ? "Demo only: connect a secure key verifier first." :
-    "Please enter your key.";
+function getKey() {
+  const random = Math.random().toString(36)
+    .substring(2, 10).toUpperCase();
+  document.getElementById("result").textContent =
+    "DEMO KEY: ALZZ-" + random;
 }
 </script>
 </body>
